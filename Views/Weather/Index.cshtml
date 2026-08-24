@@ -1,0 +1,18 @@
+@model WeatherDto
+@{ ViewData["Title"] = "Weather API"; }
+<h1>Current Weather</h1>
+<p>Real API consumption using Open-Meteo. No API key required.</p>
+<form asp-action="Index" method="post" class="weather-form">
+    <div class="form-group"><label for="city">City</label><input id="city" name="city" value="@(Model?.City ?? "")" placeholder="e.g. Medellin" /></div>
+    <button class="button" type="submit">Search</button>
+</form>
+<div asp-validation-summary="ModelOnly" class="alert error"></div>
+@if (Model is not null)
+{
+    <div class="weather-card">
+        <h2>@Model.City</h2>
+        <p><strong>@Model.Temperature °C</strong> — @Model.WeatherDescription</p>
+        <p>Wind: @Model.WindSpeed km/h</p>
+        <p>Coordinates: @Model.Latitude, @Model.Longitude</p>
+    </div>
+}

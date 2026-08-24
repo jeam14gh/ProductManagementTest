@@ -1,0 +1,37 @@
+@model PaginationViewModel<ProductDto>
+@{ ViewData["Title"] = "Products"; }
+
+<div class="page-header">
+    <div><h1>Products</h1><p>CRUD powered exclusively by SQL Server Stored Procedures.</p></div>
+    <a class="button" asp-action="Create">Create product</a>
+</div>
+
+<table>
+<thead><tr><th>Id</th><th>Name</th><th>Description</th><th>Price</th><th>Created</th><th>Actions</th></tr></thead>
+<tbody>
+@foreach (var product in Model.Items)
+{
+    <tr>
+        <td>@product.Id</td><td>@product.Name</td><td>@product.Description</td>
+        <td>@product.Price.ToString("C2")</td><td>@product.CreatedDate.ToString("yyyy-MM-dd HH:mm")</td>
+        <td><a asp-action="Edit" asp-route-id="@product.Id">Edit</a> | <a asp-action="Delete" asp-route-id="@product.Id">Delete</a></td>
+    </tr>
+}
+@if (Model.Items.Count == 0) { <tr><td colspan="6">No products found.</td></tr> }
+</tbody>
+</table>
+
+@if (Model.TotalPages > 0)
+{
+    <div class="pagination">
+        @if (Model.HasPreviousPage)
+        {
+            <a asp-action="Index" asp-route-page="@(Model.PageNumber - 1)" asp-route-pageSize="@Model.PageSize">Previous</a>
+        }
+        <span>Page @Model.PageNumber of @Model.TotalPages — @Model.TotalItems products</span>
+        @if (Model.HasNextPage)
+        {
+            <a asp-action="Index" asp-route-page="@(Model.PageNumber + 1)" asp-route-pageSize="@Model.PageSize">Next</a>
+        }
+    </div>
+}

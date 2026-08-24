@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Product Management</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <nav class="nav">
+        <a asp-controller="Products" asp-action="Index" class="brand">Product Management</a>
+        <div>
+            <a asp-controller="Products" asp-action="Index">Products</a>
+            <a asp-controller="Weather" asp-action="Index">Weather API</a>
+            <a href="/api/products?page=1&pageSize=10">Products API</a>
+        </div>
+    </nav>
+</header>
+<main class="container">
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert success">@success</div>
+    }
+    @RenderBody()
+</main>
+</body>
+</html>

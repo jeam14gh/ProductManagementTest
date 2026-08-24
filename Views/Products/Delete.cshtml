@@ -1,0 +1,12 @@
+@model ProductDto
+@{ ViewData["Title"] = "Delete Product"; }
+<h1>Delete Product</h1>
+<p>Are you sure you want to delete <strong>@Model.Name</strong>?</p>
+<form asp-controller="Products"
+    asp-action="Delete"
+    asp-route-id="@Model.Id"
+    method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button class="button danger" type="submit">Delete</button>
+    <a asp-action="Index">Cancel</a>
+</form>

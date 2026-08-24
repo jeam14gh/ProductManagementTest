@@ -1,0 +1,8 @@
+@model ProductInputModel
+@{ ViewData["Title"] = "Create Product"; }
+<h1>Create Product</h1>
+<form asp-action="Create" method="post">
+    <partial name="_ProductForm" model="Model" />
+    <button class="button" type="submit">Save</button>
+    <a asp-action="Index">Cancel</a>
+</form>
